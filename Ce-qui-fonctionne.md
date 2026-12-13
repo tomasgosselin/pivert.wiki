@@ -1,5 +1,3 @@
-# Ce qui fonctionne
-
 État au 13 décembre 2026, versions 2.5.x. Cette page est établie à partir du code. Les essais sur de vraies installations sont en cours : une ligne « agit réellement » veut dire que PiVErt envoie la commande à l’hôte et relit le résultat, pas que chaque cas a été éprouvé sur le terrain. Les retours sont les bienvenus dans [les tickets](https://github.com/tomasgosselin/pivert/issues).
 
 Quatre niveaux, pour ne pas confondre.

@@ -1,5 +1,3 @@
-# Cap et plan
-
 Mis à jour le 13 décembre 2026.
 
 ## Le cap

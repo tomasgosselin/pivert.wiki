@@ -17,7 +17,7 @@ PiVErt est passé de la version 0.4 à la 2.5 en deux jours, en suivant [la feui
 - **La cartographie** : relevés, projets, versions, rapports, audit. Elle lit et documente, elle n’agit pas.
 - **La gestion réelle par SSH** : la plus récente, celle qui compte. Voir [Ce qui fonctionne](Ce-qui-fonctionne).
 
-En essayant l’application sur une vraie installation, le constat est simple. Les actions existent, mais elles sont dispersées, le suivi est pauvre et le parcours le plus attendu, déplacer une machine avec ses règles, n’existe que dans la simulation. La feuille de route recense des fonctions présentes dans le code, pas des parcours éprouvés.
+Sur une vraie installation, les actions existent, mais elles sont dispersées, le suivi est pauvre et le parcours le plus attendu, déplacer une machine avec ses règles, n’existe que dans la simulation. La feuille de route recense des fonctions présentes dans le code, pas des parcours éprouvés.
 
 ## Principes
 

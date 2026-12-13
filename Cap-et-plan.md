@@ -33,7 +33,7 @@ Chaque phase est livrable seule. Elle est terminée quand elle a été faite sur
 
 | Phase | Contenu | État |
 | --- | --- | --- |
-| 1 · Socle | Une couche d’opérations unique, un journal conservé sur disque, le panneau Activité, des erreurs lisibles, un inventaire complet dès la connexion, l’actualisation automatique après chaque action. | À faire |
+| 1 · Socle | Une couche d’opérations unique, un journal conservé sur disque, le panneau Activité, des erreurs lisibles, un inventaire complet dès la connexion, l’actualisation automatique après chaque action. | Livré en 2.5.5, à éprouver sur une installation réelle |
 | 2 · Navigation | Un menu limité à ce qui agit : Vue d’ensemble, Instances, Réseau, Pare-feu, Applications, Activité, Réglages. Une seule fiche par machine. | À faire |
 | 3 · Assistant avec outils | L’assistant lit librement et propose des plans que tu approuves avant exécution. | À faire |
 | 4 · Zones réelles | Une zone = bridge, VLAN, sous-réseau, passerelle, interface OPNsense. Une seule page Réseau. | À faire |
@@ -58,12 +58,12 @@ Toute évolution doit les garder utilisables.
 4. Il applique dans l’ordre, vérifie que la machine joint sa passerelle, bascule les règles et relit le tout.
 5. En cas d’échec, il remet la carte d’origine et retire ce qu’il avait préparé.
 
-## Ce qui est en discussion
+## Choix retenus pour le recentrage
 
-Rien n’est décidé sur ces points.
+Ces choix restent révisables.
 
-- Les pages de cartographie, de parc et de simulation : les ranger derrière une entrée « Labo » ou les retirer.
-- Le mode équipe, avec ses rôles et ses connexions LDAP et OpenID Connect : le laisser en l’état pendant le recentrage.
-- Le degré d’autonomie de l’assistant et le fournisseur de modèle.
+- Les pages de cartographie, de parc et de simulation seront rangées derrière une entrée « Labo », sans être supprimées.
+- Le mode équipe, avec ses rôles et ses connexions LDAP et OpenID Connect, reste en l’état pendant le recentrage. La priorité va à l’usage personnel sur le poste.
+- L’assistant lira librement. Chaque écriture passera par un plan approuvé. La compatibilité de la connexion ChatGPT avec l’appel d’outils reste à vérifier au début de la phase 3.
 
 Ton avis compte : [ouvre un ticket](https://github.com/tomasgosselin/pivert/issues) si l’une de ces fonctions t’est utile.

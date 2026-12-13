@@ -1,4 +1,4 @@
-État au 13 décembre 2026, versions 2.5.x. Cette page est établie à partir du code. Les essais sur de vraies installations sont en cours : une ligne « agit réellement » veut dire que PiVErt envoie la commande à l’hôte et relit le résultat, pas que chaque cas a été éprouvé sur le terrain. Les retours sont les bienvenus dans [les tickets](https://github.com/tomasgosselin/pivert/issues).
+État au 13 décembre 2026, version 2.5.5. Cette page est établie à partir du code. Les essais sur de vraies installations sont en cours : une ligne « agit réellement » veut dire que PiVErt envoie la commande à l’hôte et relit le résultat, pas que chaque cas a été éprouvé sur le terrain. Les retours sont les bienvenus dans [les tickets](https://github.com/tomasgosselin/pivert/issues).
 
 Quatre niveaux, pour ne pas confondre.
 
@@ -11,7 +11,7 @@ Quatre niveaux, pour ne pas confondre.
 
 ## Agit réellement
 
-Il faut un nœud connecté en SSH avec un profil mémorisé.
+Il faut un nœud connecté en SSH avec un profil mémorisé. Depuis la 2.5.5, chaque modification affiche un plan avant de s’exécuter : tu le relis, puis tu cliques sur **Appliquer**.
 
 | Domaine | Ce que tu peux faire | Où |
 | --- | --- | --- |
@@ -25,6 +25,7 @@ Il faut un nœud connecté en SSH avec un profil mémorisé.
 | Docker | Conteneurs, images, journaux, projets Compose. Éditer, valider et appliquer le YAML. | CT et Docker |
 | Consoles | Shell du nœud et des CT dans PiVErt. Les VM s’ouvrent dans la console Proxmox. | Shell et consoles |
 | OPNsense | Enregistrer l’accès API dans le coffre chiffré. Créer une règle entrante TCP ou UDP sur un port, d’abord désactivée, puis l’activer. | Règles OPNsense |
+| Suivi | Voir les opérations en cours et l’historique, avec leurs étapes et leurs erreurs. Le journal est conservé sur ton poste d’une session à l’autre. | Activité |
 | Mises à jour | Détecter, vérifier et installer la nouvelle version Windows. | Mises à jour |
 
 Le code de ces actions se trouve surtout dans [server/guests.mjs](https://github.com/tomasgosselin/pivert/blob/main/server/guests.mjs), [server/service-deploy.mjs](https://github.com/tomasgosselin/pivert/blob/main/server/service-deploy.mjs), [server/containers.mjs](https://github.com/tomasgosselin/pivert/blob/main/server/containers.mjs) et [server/opnsense.mjs](https://github.com/tomasgosselin/pivert/blob/main/server/opnsense.mjs).
@@ -54,13 +55,12 @@ Ce que tu pourrais attendre et qui n’existe pas encore en réel. C’est le pr
 - Créer ou modifier un bridge, un VLAN ou une interface OPNsense.
 - Voir les règles qui concernent une machine, modifier ou supprimer une règle, utiliser des alias.
 - Supprimer une machine, restaurer ou supprimer un snapshot, retirer une carte réseau, régler l’adresse d’une VM.
-- Un journal de tout ce qui a été fait sur l’hôte, conservé d’une session à l’autre.
 - Un assistant qui exécute les actions après approbation.
 
 ## Limites connues
 
-- Une seule action à la fois sur un nœud, hors alimentation des CT.
-- Les messages d’erreur restent généraux : PiVErt ne recopie pas la sortie des commandes.
-- Après la connexion, il faut charger le relevé détaillé pour voir les cartes réseau et les disques.
-- Après un rechargement, il faut reconnecter le nœud.
+- Une seule opération à la fois par machine. Les autres machines restent disponibles.
+- Les erreurs sont classées par type, mais la sortie brute des commandes n’est pas affichée.
+- Après un rechargement, le même onglet retrouve le profil actif. Après un arrêt de PiVErt, il faut reconnecter le nœud.
+- Les plans, le journal Activité et l’inventaire complet de la 2.5.5 ont été vérifiés sur des hôtes simulés, pas encore sur une installation réelle.
 - Les essais automatisés utilisent des hôtes et des pare-feu simulés.
